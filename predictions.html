@@ -38,6 +38,14 @@ nav a:hover{background:var(--panel);text-decoration:none;color:var(--fg)}
 .status .live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--up);margin-right:6px;vertical-align:1px}
 .status .live.old::before{background:var(--down)}
 button.theme{font:12px var(--mono);background:none;border:1px solid var(--line);color:var(--fg2);border-radius:4px;padding:3px 8px;cursor:pointer}
+@media (max-width:640px){
+ header.top .wrap{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:2px;padding-block:4px}
+ header.top nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ header.top nav::-webkit-scrollbar{display:none}
+ header.top nav a{flex:none;font-size:12px;padding:6px 8px}
+ header.top .status{gap:10px;font-size:11px;align-items:center}
+ header.top button.theme{margin-left:auto;padding:1px 7px}
+}
 h1{font:700 30px/1.15 var(--display);letter-spacing:-.01em;margin:32px 0 6px;text-wrap:balance}
 h2{font:700 15px var(--display);letter-spacing:.12em;text-transform:uppercase;margin:48px 0 14px;padding-top:14px;border-top:1px solid var(--line);color:var(--accent-strong)}
 h3{font:600 21px/1.25 var(--display);margin:34px 0 10px;text-wrap:balance}
@@ -51,7 +59,8 @@ h5.wirehead{font:600 11px var(--mono);letter-spacing:.1em;text-transform:upperca
 .bottomline{font-size:16.5px;border-left:3px solid var(--accent);padding-left:14px;margin:0 0 16px}
 .kj p{margin:0 0 14px}
 .stamp{font:12px var(--mono);color:var(--muted)} .stamp.stale{color:var(--down)}
-.pill{display:inline-block;font:600 11px var(--mono);letter-spacing:.03em;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--fg2);white-space:nowrap;vertical-align:1px}
+.pill{display:inline-block;font:600 11px var(--mono);letter-spacing:.03em;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--fg2);white-space:nowrap;vertical-align:1px;max-width:100%;overflow-wrap:anywhere}
+@media (max-width:560px){.pill{white-space:normal}}
 .pill.up{color:var(--up);border-color:color-mix(in srgb,var(--up) 45%,transparent)}
 .pill.down{color:var(--down);border-color:color-mix(in srgb,var(--down) 45%,transparent)}
 .pill.conf{text-transform:capitalize}
@@ -187,6 +196,7 @@ html{scroll-behavior:smooth;scroll-padding-top:70px}
 .verdict.up{border-left-color:var(--up)}.verdict.down{border-left-color:var(--down)}
 .verdict b{font:700 34px var(--display);letter-spacing:.01em}.verdict.up b{color:var(--up)}.verdict.down b{color:var(--down)}
 .verdict p{margin:2px 0;font-size:15.5px;max-width:70ch}
+@media (max-width:560px){.verdict b{font-size:26px}.verdict{padding:12px 14px}.bs b{font-size:21px}}
 .pqs{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .pq{display:grid;grid-template-columns:1fr 120px 190px;gap:14px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}.pq:last-child{border-bottom:0}
 .pqq{font-weight:600;font-size:14.5px;display:flex;flex-direction:column;gap:2px}.pqe{font-weight:400;font-size:12.5px;color:var(--fg2)}
@@ -403,7 +413,7 @@ html{scroll-behavior:smooth}
 .ptoc::-webkit-scrollbar{display:none}
 .ptoc a{white-space:nowrap;text-decoration:none;transition:background .15s,color .15s}
 .ptoc a.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.ptoc .totop{margin-left:auto}
+.ptoc .totop{margin-left:auto;position:sticky;right:0;z-index:1;background:var(--bg);box-shadow:-10px 0 10px var(--bg)}
 .subnav{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
 .subnav a{font:12px var(--mono);padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--fg);text-decoration:none}
 .subnav a:hover{background:color-mix(in srgb,var(--accent) 22%,transparent)}
@@ -567,7 +577,7 @@ html{scroll-behavior:smooth}
 <div class="mcpick" id="mc-pick" data-spot="44.41999816894531" data-k="3.9396669791478094" data-unit="₹">
 <h3>Pick a price</h3>
 <label for="mcp-in">If MJDTA silver reaches</label>
-<div class="mcp-row"><span class="mcp-u">₹</span><input id="mcp-in" type="number" inputmode="decimal" step="1" value="190"><span class="muted">/g MJDTA · today ₹175</span></div>
+<div class="mcp-row"><span class="mcp-u">₹</span><input id="mcp-in" type="number" min="1" inputmode="decimal" step="1" value="190"><span class="muted">/g MJDTA · today ₹175</span></div>
 <input id="mcp-rng" type="range" min="122" max="228" step="1" value="190" aria-label="Price">
 <div class="mcp-out" aria-live="polite"><div><span class="tl">at any point before 31 Dec</span><b id="mcp-a">–</b></div><div><span class="tl">at any point before 2 Mar</span><b id="mcp-b">–</b></div><div><span class="tl">and is still past it on 31 Dec</span><b id="mcp-c">–</b></div></div>
 <script type="application/json" id="mcp-data">{"max_dec":[0.7793,0.9388,0.9556,0.9652,0.971,0.9767,0.9811,0.985,0.9883,0.9912,0.9934,0.9958,0.9977,1.0001,1.0022,1.0042,1.0062,1.0087,1.0106,1.0125,1.0143,1.0161,1.0183,1.0204,1.022,1.0241,1.0262,1.0287,1.0308,1.0328,1.0348,1.037,1.039,1.0412,1.0433,1.0449,1.0469,1.0489,1.0513,1.0537,1.0559,1.0583,1.0603,1.0624,1.0645,1.0668,1.0692,1.0713,1.0734,1.0764,1.0788,1.0816,1.0846,1.0873,1.0895,1.092,1.0946,1.0972,1.1,1.1029,1.106,1.1088,1.112,1.1153,1.1188,1.1225,1.1269,1.1305,1.134,1.1375,1.1412,1.1443,1.1476,1.1511,1.1553,1.1594,1.1643,1.1686,1.1732,1.178,1.1827,1.1884,1.1948,1.2004,1.2077,1.2149,1.2212,1.2279,1.2357,1.2444,1.2555,1.2673,1.281,1.2946,1.3145,1.3352,1.3621,1.3958,1.4538,1.5279,2.0549],"min_dec":[0.2495,0.6161,0.6622,0.6938,0.7161,0.7313,0.7441,0.7563,0.7673,0.7763,0.783,0.7922,0.8008,0.8071,0.8115,0.8171,0.8226,0.8276,0.8318,0.837,0.8405,0.8441,0.8481,0.8521,0.8557,0.8593,0.8635,0.8666,0.87,0.8728,0.8762,0.8793,0.8829,0.8863,0.8893,0.8918,0.8944,0.8968,0.8996,0.9022,0.9047,0.9068,0.9095,0.9121,0.9147,0.9173,0.9197,0.922,0.9244,0.9266,0.929,0.9311,0.9332,0.9353,0.9374,0.9395,0.9415,0.9439,0.9461,0.9482,0.9502,0.9522,0.954,0.956,0.9577,0.9595,0.9613,0.9634,0.9655,0.9678,0.9696,0.9714,0.9732,0.9751,0.9768,0.9785,0.9803,0.9825,0.9842,0.9862,0.9883,0.9903,0.9925,0.9944,0.9963,0.998,1.0002,1.0023,1.004,1.0065,1.009,1.0119,1.0154,1.0181,1.0215,1.0253,1.0303,1.0382,1.0484,1.0668,1.1567],"max_all":[0.7905,0.9471,0.9657,0.9757,0.9823,0.9872,0.9917,0.995,0.9982,1.0015,1.0048,1.0079,1.0109,1.0144,1.0175,1.0205,1.0233,1.0265,1.0297,1.0329,1.0361,1.039,1.0422,1.0452,1.0483,1.0517,1.0548,1.0579,1.0604,1.0632,1.0662,1.0694,1.0724,1.076,1.0794,1.083,1.0866,1.0898,1.0924,1.0959,1.0987,1.1028,1.1062,1.1091,1.1129,1.1166,1.1211,1.1251,1.1296,1.1339,1.1378,1.1418,1.1456,1.1497,1.1543,1.1586,1.1635,1.1676,1.1725,1.1769,1.1813,1.1854,1.1908,1.1961,1.2012,1.2062,1.2112,1.2175,1.2232,1.2287,1.2348,1.2412,1.2466,1.2532,1.2598,1.2684,1.2757,1.2844,1.2918,1.3003,1.3097,1.321,1.3317,1.3421,1.3556,1.369,1.3817,1.3968,1.4108,1.427,1.4439,1.4628,1.4849,1.5084,1.5413,1.586,1.6409,1.7005,1.8031,1.9686,3.3065],"min_all":[0.0675,0.4241,0.5009,0.5485,0.5822,0.6036,0.6223,0.6407,0.6552,0.6659,0.6778,0.6889,0.6991,0.7068,0.7144,0.7227,0.7311,0.7387,0.745,0.7521,0.7583,0.7642,0.7697,0.7748,0.7798,0.7843,0.7896,0.7945,0.7997,0.8042,0.8087,0.8127,0.817,0.8216,0.8255,0.829,0.8333,0.8367,0.8404,0.8439,0.848,0.8516,0.855,0.858,0.8618,0.865,0.8681,0.8713,0.8748,0.8782,0.8811,0.8849,0.8884,0.8914,0.8946,0.8976,0.9006,0.9034,0.9062,0.9095,0.9126,0.916,0.9186,0.922,0.9251,0.9281,0.9311,0.9342,0.9369,0.9399,0.9431,0.9457,0.9486,0.9513,0.9539,0.9567,0.9592,0.9621,0.965,0.9677,0.9705,0.9732,0.9756,0.9783,0.9809,0.9836,0.9869,0.9898,0.9929,0.9957,0.9986,1.0016,1.0043,1.0079,1.0117,1.0166,1.021,1.0274,1.0367,1.0575,1.1567],"end_dec":[0.2495,0.641,0.6921,0.7276,0.7487,0.7661,0.7813,0.7942,0.8055,0.8164,0.8258,0.8326,0.8401,0.8471,0.8547,0.8604,0.8668,0.8724,0.8778,0.8837,0.889,0.8933,0.8981,0.9029,0.908,0.9134,0.9176,0.9221,0.9262,0.9296,0.9333,0.9371,0.9405,0.9445,0.9483,0.952,0.9552,0.9587,0.9622,0.9656,0.9696,0.9728,0.9763,0.9798,0.983,0.9863,0.9896,0.9936,0.9971,1.0004,1.004,1.0076,1.0116,1.0148,1.018,1.0218,1.0254,1.0288,1.0326,1.0363,1.0406,1.0448,1.0481,1.0512,1.055,1.0589,1.063,1.0662,1.0701,1.0745,1.0785,1.0827,1.0873,1.0916,1.0958,1.1013,1.1073,1.1126,1.1188,1.1248,1.131,1.1381,1.1445,1.1504,1.1572,1.164,1.1714,1.1793,1.1869,1.1979,1.2087,1.2192,1.2327,1.2467,1.2632,1.2855,1.3159,1.3467,1.402,1.4886,2.0549]}</script>
@@ -847,7 +857,7 @@ html{scroll-behavior:smooth}
   var inp=document.getElementById('mcp-in'),rng=document.getElementById('mcp-rng');
   function cdf(arr,x){if(x<=arr[0])return 0;if(x>=arr[100])return 1;for(var i=0;i<100;i++){if(x<=arr[i+1]){var f=(x-arr[i])/((arr[i+1]-arr[i])||1);return (i+f)/100;}}return 1;}
   function pc(p){p=Math.max(0,Math.min(1,p));return p<0.01?'<1%':p>0.99?'>99%':Math.round(p*100)+'%';}
-  function upd(src){var v=+src.value;if(!(v>0))return;(src===inp?rng:inp).value=v;var m=v/k/spot;var up=m>=1;
+  function upd(src){var v=+src.value;if(!(v>0)||src.value===''){if(src===inp)['a','b','c'].forEach(function(x){document.getElementById('mcp-'+x).textContent='–'});return;}(src===inp?rng:inp).value=v;var m=v/k/spot;var up=m>=1;
     var a=up?1-cdf(D.max_dec,m):cdf(D.min_dec,m),b=up?1-cdf(D.max_all,m):cdf(D.min_all,m),c=up?1-cdf(D.end_dec,m):cdf(D.end_dec,m);
     document.getElementById('mcp-a').textContent=pc(a);document.getElementById('mcp-b').textContent=pc(b);document.getElementById('mcp-c').textContent=pc(c);}
   inp.addEventListener('input',function(){upd(inp)});rng.addEventListener('input',function(){upd(rng)});upd(inp);
