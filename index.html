@@ -172,6 +172,15 @@ html{scroll-behavior:smooth;scroll-padding-top:70px}
 .mjs{font:12.5px var(--mono);border:1px solid var(--line);border-left:4px solid var(--flat);border-radius:8px;padding:4px 9px;background:var(--bg)}
 .mjs.down{border-left-color:var(--down)}.mjs.up{border-left-color:var(--up)}
 @media (max-width:700px){.mjcells{grid-template-columns:1fr}.mjnow{text-align:left}}
+/* buy / sell one-liners */
+.bsrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px}
+.bs{border:1px solid var(--line);border-top:4px solid var(--flat);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;background:var(--panel)}
+.bs.up{border-top-color:var(--up)}.bs.down{border-top-color:var(--down)}
+.bsq{font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.bs b{font:700 24px var(--display)}.bs.up b{color:var(--up)}.bs.down b{color:var(--down)}
+.bsw{font-size:14px;color:var(--fg2)}
+.bsnote{font-size:12px;color:var(--muted);margin:2px 0 12px}
+@media (max-width:640px){.bsrow{grid-template-columns:1fr}}
 /* plain-language signal */
 .verdict{border:1px solid var(--line);border-left:6px solid var(--flat);border-radius:12px;padding:14px 18px;margin:8px 0 14px;display:flex;flex-direction:column;gap:4px}
 .verdict.up{border-left-color:var(--up)}.verdict.down{border-left-color:var(--down)}
